@@ -104,7 +104,7 @@ main { min-width: 0; }
 .grow { flex: 1; min-width: 160px; }
 .cols-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
 .cols-3 > * { min-width: 0; }
-.center { min-height: 70vh; display: grid; place-items: center; }
+.center { min-height: 70vh; display: grid; place-items: center; padding: 40px 0; }
 
 /* ---------------------------------------------------------------- top bar */
 .topbar {
@@ -552,3 +552,22 @@ th button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; bo
   .menu-panel { position: fixed; top: calc(54px + 8px); right: 16px; left: auto; width: min(320px, calc(100vw - 32px)); min-width: 0; }
 }
 .name-edit .sub { overflow-wrap: anywhere; }
+
+/* ------------------------------------------------------------ demo guide */
+.badge-btn { cursor: pointer; list-style: none; transition: border-color var(--dur), color var(--dur); }
+.badge-btn::-webkit-details-marker { display: none; }
+.badge-btn:hover, .demo-menu[open] > .badge-btn { border-color: var(--ink-3); color: var(--ink); }
+.demo-menu > summary.badge-btn { display: inline-block; padding: 3px 7px; border: 1px solid var(--line-strong); background: var(--surface); }
+.demo-panel { width: 300px; gap: 10px; padding: 16px; }
+.demo-cta { display: grid; gap: 8px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2); }
+.menu-panel .demo-cta .btn { justify-content: center; height: 36px; border: 1px solid var(--ink); background: var(--ink); color: var(--bg); text-decoration: none; }
+.menu-panel .demo-cta .btn:hover { background: var(--ink); opacity: 0.9; }
+.menu-panel a.demo-live { display: inline; padding: 0; border-radius: 0; font-size: inherit; color: var(--ink-2); text-decoration: underline; text-underline-offset: 2px; text-decoration-color: var(--line-strong); }
+.menu-panel a.demo-live:hover { background: none; color: var(--ink); }
+.demo-intro { margin-top: 12px; padding: 10px 8px 10px 16px; flex-wrap: nowrap; }
+.demo-intro strong { font-weight: 600; color: var(--ink); }
+.link-btn { display: inline; text-align: left; border: 0; padding: 0; background: none; font: inherit; color: var(--ink); cursor: pointer; text-decoration: underline; text-underline-offset: 2px; text-decoration-color: var(--line-strong); }
+.link-btn:hover { text-decoration-color: currentColor; }
+.login-alt { display: grid; gap: 8px; padding-top: 18px; border-top: 1px solid var(--line); }
+.login-alt .btn { text-decoration: none; }
+@media (max-width: 760px) { .demo-panel { width: min(320px, calc(100vw - 32px)); } }

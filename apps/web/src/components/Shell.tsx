@@ -7,6 +7,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, type RefO
 import { api, ApiError, type Me } from "@/lib/api";
 import { IconMarkets, IconPlan, IconPortfolio, IconSignOut, IconToday, IconWatch } from "./Icons";
 import { CommandPalette } from "./CommandPalette";
+import { DemoBadge, DemoIntro } from "./DemoGuide";
 import { Logo } from "./Logo";
 import { Loading } from "./States";
 import { ThemeToggle } from "./ThemeToggle";
@@ -176,6 +177,8 @@ export function Shell({ children }: { children: ReactNode }) {
 
   const account = useRef<HTMLDetailsElement>(null);
   useDismissable(account, pathname);
+  const demoMenu = useRef<HTMLDetailsElement>(null);
+  useDismissable(demoMenu, pathname);
 
   if (onLogin) return <main className="shell">{children}</main>;
 
@@ -199,7 +202,7 @@ export function Shell({ children }: { children: ReactNode }) {
               <span className="t">Search</span>
               <kbd>⌘K</kbd>
             </button>
-            {me.data?.mode === "demo" && <span className="badge">Demo</span>}
+            {me.data?.mode === "demo" && <DemoBadge menuRef={demoMenu} readOnly={me.data.readOnly} />}
             <ThemeToggle />
             {me.data?.mode === "kite" && (
               <details className="who menu" ref={account}>
@@ -224,6 +227,7 @@ export function Shell({ children }: { children: ReactNode }) {
           </div>
         </div>
       </header>
+      {me.data?.mode === "demo" && me.data.readOnly && <DemoIntro onMore={() => demoMenu.current?.setAttribute("open", "")} />}
       {me.data?.mode === "kite" && me.data.kite && !me.data.kite.connected && (
         <div className="notice" role="status">
           <span>Kite is disconnected. Holdings are from your last sync, valued at the latest NSE close and fund NAVs.</span>
