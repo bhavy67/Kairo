@@ -6,9 +6,9 @@ import { LINKS } from "@/lib/links";
 const SEEN_KEY = "kairo-demo-intro";
 
 /**
- * The demo badge, as a button that explains the demo and the honest way to use
- * Kairo with real money: run your own copy on your own Zerodha account. The live
- * desk is private to its owner, so it is shown as that, not as a place to sign in.
+ * The demo badge, as a button that explains the demo and points to the live desk.
+ * The live desk is private to its owner's Zerodha account, so it is labelled as
+ * that rather than offered as a place for visitors to sign in.
  */
 export function DemoBadge({ menuRef, readOnly }: { menuRef: RefObject<HTMLDetailsElement | null>; readOnly: boolean }) {
   return (
@@ -20,18 +20,12 @@ export function DemoBadge({ menuRef, readOnly }: { menuRef: RefObject<HTMLDetail
           A sample portfolio with real NSE market data.{readOnly ? " Change anything you like: nothing is saved." : ""}
         </p>
         <div className="demo-cta">
-          <p className="label" style={{ margin: 0 }}>Have a Zerodha account?</p>
+          <p className="label" style={{ margin: 0 }}>The live desk</p>
           <p className="muted" style={{ margin: 0 }}>
-            Run your own Kairo on it. Zerodha’s free Kite API plan is enough, and your holdings stay between you and Zerodha.
+            The real Kairo runs on its owner’s Zerodha account, with prices refreshing every 30 seconds through market hours. It’s private to that one account.
           </p>
-          <a className="btn btn-primary" href={LINKS.guide} target="_blank" rel="noopener noreferrer">
-            Run your own <span aria-hidden>↗</span>
-          </a>
+          <a className="demo-live" href={LINKS.live} target="_blank" rel="noopener noreferrer">kairo.bhavyladani.in <span aria-hidden>↗</span></a>
         </div>
-        <p className="sub" style={{ margin: 0 }}>
-          <a className="demo-live" href={LINKS.live} target="_blank" rel="noopener noreferrer">kairo.bhavyladani.in <span aria-hidden>↗</span></a> is the
-          owner’s live desk, private to one Zerodha account.
-        </p>
       </div>
     </details>
   );
@@ -63,7 +57,7 @@ export function DemoIntro({ onMore }: { onMore: () => void }) {
     <div className="notice demo-intro" role="note">
       <span>
         <strong>Demo:</strong> a sample portfolio with real NSE prices.{" "}
-        <button type="button" className="link-btn" onClick={onMore}>Use Kairo with your own Zerodha account</button>
+        <button type="button" className="link-btn" onClick={onMore}>About the live desk</button>
       </span>
       <button type="button" className="btn-quiet" aria-label="Close" onClick={close}>✕</button>
     </div>

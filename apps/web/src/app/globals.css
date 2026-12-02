@@ -560,9 +560,7 @@ th button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; bo
 .demo-menu > summary.badge-btn { display: inline-block; padding: 3px 7px; border: 1px solid var(--line-strong); background: var(--surface); }
 .demo-panel { width: 300px; gap: 10px; padding: 16px; }
 .demo-cta { display: grid; gap: 8px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2); }
-.menu-panel .demo-cta .btn { justify-content: center; height: 36px; border: 1px solid var(--ink); background: var(--ink); color: var(--bg); text-decoration: none; }
-.menu-panel .demo-cta .btn:hover { background: var(--ink); opacity: 0.9; }
-.menu-panel a.demo-live { display: inline; padding: 0; border-radius: 0; font-size: inherit; color: var(--ink-2); text-decoration: underline; text-underline-offset: 2px; text-decoration-color: var(--line-strong); }
+.menu-panel a.demo-live { display: inline; justify-self: start; padding: 0; border-radius: 0; font-size: 13px; font-weight: 500; color: var(--ink); text-decoration: underline; text-underline-offset: 2px; text-decoration-color: var(--line-strong); }
 .menu-panel a.demo-live:hover { background: none; color: var(--ink); }
 .demo-intro { margin-top: 12px; padding: 10px 8px 10px 16px; flex-wrap: nowrap; }
 .demo-intro strong { font-weight: 600; color: var(--ink); }
